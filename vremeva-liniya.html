@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Времева линия – автори и произведения</title>
+<meta name="claude:search" content="Времева линия на българските автори от матурата по литература с годините им на живот и техните произведения. Вертикална ос с клонове към творбите, оцветени по литературни епохи. Стил на ученическа тетрадка в бежово, кафяво и червено.">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,700&family=Onest:wght@400;500;700&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--paper:#f5ede0;--card:#fffaf1;--ink:#3b2418;--text:#33231a;--mute:#7a6552;--red:#b4532a;--sage:#a0703c;--gold:#d4a23c;--line:#e6d8bf;--wash:#f0e3cb;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--paper);color:var(--text);font:16px/1.5 'Onest',system-ui,sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:40px max(4vw,16px) 64px}
+h1{font:700 clamp(1.8rem,4vw,2.6rem)/1.15 'Literata',Georgia,serif;color:var(--ink);margin:0 0 6px;text-align:center}
+.sub{text-align:center;font:700 1.5rem 'Caveat',cursive;color:var(--red);margin:0 0 20px}
+.leg{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 18px;margin-bottom:36px;font-size:.9rem;color:var(--mute)}
+.leg span{display:flex;align-items:center;gap:6px}.leg i{width:12px;height:12px;border-radius:50%}
+.tl{position:relative;padding-top:10px}
+.tl::before,.prog{content:"";position:absolute;left:50%;top:0;bottom:0;width:4px;margin-left:-2px;background:var(--line);border-radius:2px}
+.prog{bottom:auto;height:0;background:linear-gradient(var(--red),var(--sage),var(--gold),#6b7f5a);z-index:0}
+.era{position:relative;z-index:2;display:flex;justify-content:center;margin:6px 0 26px}
+.era span{background:var(--ink);color:var(--paper);font:700 1.25rem 'Caveat',cursive;padding:2px 16px;border-radius:999px;transform:rotate(-2deg)}
+.au{position:relative;width:50%;padding:0 58px 30px}
+.au.l{margin-right:50%;text-align:right}.au.r{margin-left:50%}
+.yr{position:absolute;top:6px;z-index:2;background:var(--c);color:#fff;font:700 .85rem/1 'Onest',sans-serif;padding:6px 9px;border-radius:999px;border:3px solid var(--paper)}
+.au.l .yr{right:-27px}.au.r .yr{left:-27px}
+.card{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:6px 18px 10px 16px;padding:12px 16px;display:inline-block;max-width:100%;text-align:left;box-shadow:0 10px 24px rgba(70,40,20,.10);transform:rotate(var(--rot));transition:transform .35s,box-shadow .35s}
+.card:hover{transform:rotate(0) scale(1.03);box-shadow:0 16px 34px rgba(70,40,20,.18)}
+.card h2{font:700 1.15rem/1.25 'Literata',Georgia,serif;color:var(--ink);margin:0}
+.head{display:flex;align-items:center;gap:12px}
+.ph{flex:none;width:72px;height:72px;padding:0;border-radius:50%;border:3px solid var(--c);background:var(--wash) center/cover;color:var(--ink);font:700 1.5rem 'Caveat',cursive;cursor:pointer}
+.ph:focus-visible,.save:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.bar{text-align:center;margin:0 0 28px;font-size:.9rem;color:var(--mute)}
+.save{font:700 .95rem 'Onest',system-ui,sans-serif;background:var(--ink);color:var(--paper);border:0;border-radius:999px;padding:10px 20px;cursor:pointer;margin-top:8px}
+.yrs{font-size:.85rem;color:var(--mute)}
+.w{list-style:none;margin:8px 0 0;padding:0 0 0 14px;border-left:2px dashed var(--c)}
+.w li{position:relative;padding:3px 0 3px 4px}
+.w li::before{content:"";position:absolute;left:-15px;top:14px;width:12px;border-top:2px dashed var(--c)}
+.w b{font:700 1.2rem 'Caveat',cursive;color:var(--red);margin-right:6px}
+.note{margin-top:28px;text-align:center;font-size:.85rem;color:var(--mute)}
+.js .au .card{opacity:0;transform:translateX(var(--dx)) rotate(calc(var(--rot)*4));transition:opacity .6s,transform .7s cubic-bezier(.2,1.4,.4,1)}
+.js .au .yr{transform:scale(0);transition:transform .5s cubic-bezier(.2,1.6,.4,1) .15s}
+.js .au .w li{opacity:0;transform:translateY(8px);transition:.4s}
+.js .au.in .card{opacity:1;transform:rotate(var(--rot))}
+.js .au.in .card:hover{transform:rotate(0) scale(1.03)}
+.js .au.in .yr{transform:scale(1)}
+.js .au.in .w li{opacity:1;transform:none}
+.js .au.in .w li:nth-child(1){transition-delay:.35s}.js .au.in .w li:nth-child(2){transition-delay:.5s}.js .au.in .w li:nth-child(3){transition-delay:.65s}
+.au.in .yr{animation:pulse 2.4s ease-out 1s}
+@keyframes pulse{0%{box-shadow:0 0 0 0 var(--c)}100%{box-shadow:0 0 0 14px transparent}}
+@media(max-width:720px){.tl::before,.prog{left:24px}.era{justify-content:flex-start}.au,.au.l,.au.r{width:auto;margin:0;padding:0 0 26px 64px;text-align:left}.au.l .yr,.au.r .yr{left:0;right:auto}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .au .card,.js .au .w li{opacity:1}}
+.top{position:sticky;top:0;z-index:60;background:rgba(245,237,224,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .site-bar{display:flex;align-items:center;gap:20px;min-height:70px;max-width:1200px;margin:0 auto;padding:8px max(4vw,16px)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
+.logo b{font:700 1.4rem/1 'Literata',serif;color:var(--ink)}.logo b i{color:var(--red);font-style:normal}
+.menu{display:flex;gap:4px;list-style:none;margin:0;padding:0}
+.menu>li{position:relative}
+.menu>li>button{display:flex;align-items:center;gap:6px;min-height:44px;padding:8px 14px;border:0;background:none;border-radius:10px;font-weight:700;font-size:.98rem;color:var(--ink);cursor:pointer;position:relative}
+.menu>li>button:after{content:"";position:absolute;left:14px;right:14px;bottom:6px;height:2px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.menu>li:hover>button:after,.menu>li.open>button:after{transform:scaleX(1)}
+.menu>li>button svg{transition:transform .3s}.menu>li.open>button svg{transform:rotate(180deg)}
+.panel{position:absolute;left:50%;top:100%;width:min(760px,94vw);transform:translate(-50%,10px);opacity:0;visibility:hidden;transition:.25s;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 24px 60px rgba(70,40,20,.18);display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);overflow:hidden}
+.menu>li:hover .panel,.menu>li.open .panel{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:14px}
+.links a{display:flex;gap:12px;padding:12px;border-radius:12px;text-decoration:none;line-height:1.3}
+.links a:hover{background:var(--wash)}
+.links a span{display:block;font-weight:700;color:var(--ink)}.links a small{display:block;font-weight:500;margin-top:2px;color:var(--mute);font-size:.84rem}
+.ic{flex:none;width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:var(--wash);color:var(--ink);font:700 1rem 'Literata',serif}
+.ic.r{background:#f6e1cf;color:var(--red)}.ic.g{background:#f2e6cf;color:var(--sage)}
+.feat{background:var(--ink);color:var(--paper);padding:22px;display:flex;flex-direction:column;gap:8px}
+.feat .hand{font-size:1.5rem;color:#e8c26a}.feat p{margin:0;font-size:.92rem;opacity:.9}.feat a{margin-top:auto;font-weight:700;color:#fff}
+.burger{display:none;width:46px;height:46px;border:1px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer}
+.home-link{display:inline-flex;align-items:center;gap:8px;margin:0 0 16px;padding:9px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font-weight:700;text-decoration:none}
+.home-link:hover{background:var(--wash)}
+@media(max-width:900px){.burger{display:grid;place-items:center}.top .nav{position:absolute;left:0;right:0;top:100%;background:var(--paper);border-bottom:1px solid var(--line);padding:8px max(4vw,16px) 16px;display:none;max-height:calc(100vh - 70px);overflow:auto}.top.mob .nav{display:block}.menu{flex-direction:column}.menu>li>button{width:100%;justify-content:space-between}.panel{position:static;transform:none;width:auto;display:none;opacity:1;visibility:visible;grid-template-columns:1fr;box-shadow:none;margin:4px 0 10px}.menu>li.open .panel{display:grid;transform:none}.menu>li:hover .panel{transform:none}.links{grid-template-columns:1fr}.feat{display:none}}
+@media(prefers-reduced-motion:reduce){.top *{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top" id="top">
+<div class="site-bar">
+<a class="logo" href="index.html" aria-label="БЕЛ Матура – начало"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M17 2l7 12-7 18-7-18z" fill="#3b2418"/><path d="M17 14v10" stroke="#f5ede0" stroke-width="2"/><circle cx="17" cy="13" r="2.2" fill="#f5ede0"/><circle cx="28" cy="27" r="4" fill="#b4532a"/></svg><b>БЕЛ<i>·</i>матура</b></a>
+<button class="burger" id="burger" aria-label="Меню" aria-expanded="false"><svg width="20" height="14" viewBox="0 0 20 14"><path d="M0 1h20M0 7h20M0 13h20" stroke="#3b2418" stroke-width="2"/></svg></button>
+<nav class="nav" aria-label="Основна навигация"><ul class="menu">
+<li><button aria-expanded="false">Български език <svg width="10" height="6" viewBox="0 0 10 6"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="2" fill="none"/></svg></button><div class="panel"><div class="links"><a href="index.html#ezik"><i class="ic">Пр</i><span>Български език<small>правопис, граматика и пунктуация</small></span></a><a href="index.html#testove"><i class="ic r">?</i><span>Тестове<small>упражнения за матурата</small></span></a></div><div class="feat"><span class="hand">Подготовка</span><p>Преговори с малки стъпки и увереност.</p><a href="index.html#ezik">Към началната страница →</a></div></div></li>
+<li><button aria-expanded="false">Литература <svg width="10" height="6" viewBox="0 0 10 6"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="2" fill="none"/></svg></button><div class="panel"><div class="links"><a href="index.html#raft"><i class="ic">11</i><span>Произведения 11. клас<small>сборник и автори</small></span></a><a href="index.html#raft"><i class="ic r">12</i><span>Произведения 12. клас<small>сборник и автори</small></span></a><a href="vremeva-liniya.html"><i class="ic g">⟶</i><span>Времева линия<small>автори и произведения</small></span></a><a href="literaturna-karta.html"><i class="ic">◉</i><span>Карта<small>родни места и изучавани творби</small></span></a></div><div class="feat"><span class="hand">Литература</span><p>Автори, произведения и родни места на една ръка разстояние.</p><a href="literaturna-karta.html">Към картата →</a></div></div></li>
+<li><button aria-expanded="false">Тестове <svg width="10" height="6" viewBox="0 0 10 6"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="2" fill="none"/></svg></button><div class="panel"><div class="links"><a href="index.html#arhiv"><i class="ic">М</i><span>Архив ДЗИ<small>сесии и ключове</small></span></a><a href="index.html#vapros"><i class="ic r">?</i><span>Въпрос на деня<small>една минута на ден</small></span></a></div><div class="feat"><span class="hand">Опитай!</span><p>Един въпрос те чака на началната страница.</p><a href="index.html#vapros">Към въпроса →</a></div></div></li>
+<li><button aria-expanded="false">ДЗИ Наръчник <svg width="10" height="6" viewBox="0 0 10 6"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="2" fill="none"/></svg></button><div class="panel"><div class="links"><a href="index.html#naruchnik"><i class="ic">⌛</i><span>Формат на изпита<small>части, задачи, време</small></span></a><a href="index.html#kraj"><i class="ic">i</i><span>За проекта<small>информация</small></span></a></div><div class="feat"><span class="hand">Важно</span><p>Виж детайлите за изпита и подготовката.</p><a href="index.html#naruchnik">Към наръчника →</a></div></div></li>
+</ul></nav>
+</div>
+</header>
+<div class="wrap">
+<a class="home-link" href="index.html" aria-label="Към началната страница">← Към началната страница</a>
+<h1>Времева линия на авторите</h1>
+<p class="sub">кой кога е живял и какво е написал</p>
+<div class="leg" id="leg"></div>
+<div class="bar">Портретите са от предоставения документ. Натисни снимката на автора, за да я смениш; промените се показват и в профила му на картата.<br><button type="button" class="save" id="save">Запази със снимките</button></div>
+<input type="file" id="file" accept="image/*" hidden>
+<div class="tl" id="tl"><span class="prog" id="prog"></span><div id="items"></div></div>
+<p class="note">Годините на творбите са по първо публикуване; при някои има разминаване в източниците.</p>
+</div>
+<script type="application/json" id="photos">{}</script>
+<script>
+const E={v:['Възраждане','#b4532a'],o:['След Освобождението','#a0703c'],m:['Между двете войни','#d4a23c'],s:['След 1944 г.','#6b7f5a']};
+const A=[
+['Христо Ботев',1848,1876,'v',[['До моето първо либе',1871],['Борба',1871]]],
+['Иван Вазов',1850,1921,'v',[['Паисий',1882],['Новото гробище над Сливница',1885],['При Рилския манастир',1891]]],
+['Алеко Константинов',1863,1897,'o',[['Бай Ганьо журналист',1895]]],
+['Пенчо Славейков',1866,1912,'o',[['Спи езерото',1907]]],
+['Елин Пелин',1877,1949,'o',[['Андрешко',1903],['Ветрената мелница',1904],['Спасова могила',1907]]],
+['Пейо Яворов',1878,1914,'o',[['Градушка',1900],['Две души',1906]]],
+['Димчо Дебелянов',1887,1916,'o',[['Аз искам да те помня все така',1910]]],
+['Йордан Йовков',1880,1937,'m',[['Песента на колелетата',1933]]],
+['Елисавета Багряна',1893,1991,'m',[['Потомка',1927]]],
+['Христо Смирненски',1898,1923,'m',[['Приказка за стълбата',1923]]],
+['Димитър Талев',1898,1966,'m',[['Железният светилник',1952]]],
+['Атанас Далчев',1904,1978,'m',[['Молитва',1926]]],
+['Никола Вапцаров',1909,1942,'m',[['Вяра',1940],['История',1940]]],
+['Емилиян Станев',1907,1979,'s',[['Крадецът на праскови',1948]]],
+['Йордан Радичков',1929,2004,'s',[['Ноев ковчег',1988]]],
+['Христо Фотев',1934,2002,'s',[['Колко си хубава',1969]]],
+['Станислав Стратиев',1941,2000,'s',[['Балкански синдром',1983]]],
+['Борис Христов',1945,null,'s',[['Честен кръст',1993]]],
+['Виктор Пасков',1949,2009,'s',[['Балада за Георг Хених',1987]]],
+['Петя Дубарова',1962,1979,'s',[['Посвещение',1980]]]];
+document.getElementById('leg').innerHTML=Object.values(E).map(([n,c])=>`<span><i style="background:${c}"></i>${n}</span>`).join('');
+document.documentElement.classList.add('js');
+let last='',side=0,h='';
+A.forEach(([n,b,d,e,w],i)=>{if(e!==last){h+=`<div class="era"><span>${E[e][0]}</span></div>`;last=e}
+const L=side++%2===0,rot=((i*37)%5-2)*0.8;
+h+=`<div class="au ${L?'l':'r'}" style="--c:${E[e][1]};--rot:${rot}deg;--dx:${L?-60:60}px"><span class="yr">${b}</span><div class="card"><div class="head"><button type="button" class="ph" data-n="${n}" aria-label="Смени снимката на ${n}">${n.split(' ').map(x=>x[0]).join('')}</button><div><h2>${n}</h2><div class="yrs">${b} – ${d??'днес'}</div></div></div><ul class="w">${w.map(([t,y])=>`<li><b>${y}</b>„${t}“</li>`).join('')}</ul></div></div>`});
+document.getElementById('items').innerHTML=h;
+const store=document.getElementById('photos'),P=JSON.parse(store.textContent),file=document.getElementById('file'),photoKey=n=>'bel-author-photo:'+n;
+const PORTRAITS={"Димитър Талев":"assets/authors/talev.jpg","Алеко Константинов":"assets/authors/aleko.jpg","Станислав Стратиев":"assets/authors/stratiev.jpg","Иван Вазов":"assets/authors/vazov.jpg","Никола Вапцаров":"assets/authors/vaptsarov.jpg","Йордан Радичков":"assets/authors/radichkov.jpg","Христо Ботев":"assets/authors/botev.jpg","Елин Пелин":"assets/authors/elin-pelin.jpg","Христо Смирненски":"assets/authors/smirnenski.jpg","Емилиян Станев":"assets/authors/stanev.jpg","Пейо Яворов":"assets/authors/yavorov.jpg","Пенчо Славейков":"assets/authors/slaveykov.jpg","Димчо Дебелянов":"assets/authors/debelyanov.jpg","Христо Фотев":"assets/authors/fotev.jpg","Петя Дубарова":"assets/authors/dubarova.jpg","Атанас Далчев":"assets/authors/dalchev.jpg","Йордан Йовков":"assets/authors/yovkov.jpg","Елисавета Багряна":"assets/authors/bagryana.jpg","Борис Христов":"assets/authors/boris-hristov.jpg","Виктор Пасков":"assets/authors/paskov.jpg"};
+const show=el=>{const saved=P[el.dataset.n]||localStorage.getItem(photoKey(el.dataset.n)),u=saved||PORTRAITS[el.dataset.n];if(u){if(saved)P[el.dataset.n]=saved;el.style.backgroundImage=`url(${u})`;el.textContent=''}};
+let cur;
+document.querySelectorAll('.ph').forEach(el=>{show(el);el.onclick=()=>{cur=el;file.click()}});
+file.onchange=()=>{const f=file.files[0];if(!f)return;const img=new Image(),url=URL.createObjectURL(f);
+img.onload=()=>{const c=document.createElement('canvas'),m=Math.min(img.width,img.height);c.width=c.height=240;
+c.getContext('2d').drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,240,240);
+P[cur.dataset.n]=c.toDataURL('image/jpeg',.85);localStorage.setItem(photoKey(cur.dataset.n),P[cur.dataset.n]);show(cur);URL.revokeObjectURL(url);file.value=''};
+img.src=url};
+document.getElementById('save').onclick=async()=>{await Promise.all(Object.entries(PORTRAITS).map(async([name,src])=>{if(P[name])return;const saved=localStorage.getItem(photoKey(name));if(saved){P[name]=saved;return}const img=new Image();img.src=src;await img.decode();const c=document.createElement('canvas'),m=Math.min(img.width,img.height);c.width=c.height=240;c.getContext('2d').drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,240,240);P[name]=c.toDataURL('image/jpeg',.85)}));store.textContent=JSON.stringify(P);
+const d=document.documentElement.cloneNode(true);d.classList.remove('js');
+d.querySelector('#items').innerHTML='';d.querySelector('#leg').innerHTML='';d.querySelector('#prog').removeAttribute('style');
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['<!DOCTYPE html>\n'+d.outerHTML],{type:'text/html'}));
+a.download='hronologia-so-snimki.html';a.click()};
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.2});
+document.querySelectorAll('.au').forEach(a=>io.observe(a));
+const tl=document.getElementById('tl'),pr=document.getElementById('prog');
+const upd=()=>{const r=tl.getBoundingClientRect(),v=innerHeight*.7-r.top;pr.style.height=Math.max(0,Math.min(r.height,v))+'px'};
+addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
+</script>
+<script>
+(()=>{const top=document.getElementById('top'),items=[...top.querySelectorAll('.menu>li')],touch=matchMedia('(hover:none),(max-width:900px)');const close=()=>items.forEach(li=>{li.classList.remove('open');li.firstElementChild.setAttribute('aria-expanded','false')});items.forEach(li=>{const b=li.firstElementChild;b.addEventListener('click',()=>{const was=li.classList.contains('open');close();if(!was){li.classList.add('open');b.setAttribute('aria-expanded','true')}});li.addEventListener('mouseleave',()=>{if(!touch.matches)close()})});document.getElementById('burger').addEventListener('click',e=>{const o=top.classList.toggle('mob');e.currentTarget.setAttribute('aria-expanded',o)});document.addEventListener('click',e=>{if(!e.target.closest('.menu'))close();if(e.target.closest('.panel a')){close();top.classList.remove('mob')}});document.addEventListener('keydown',e=>{if(e.key==='Escape'){close();top.classList.remove('mob')}})})();
+</script>
+</body>
+</html>
