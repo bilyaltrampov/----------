@@ -31,7 +31,7 @@ main{max-width:1180px;margin:0 auto;padding:8px 20px 40px}
 .av.portrait img{object-fit:contain;object-position:center}
 #tip{position:absolute;z-index:20;display:none;gap:12px;align-items:center;background:var(--card);color:var(--ink);padding:10px 16px 10px 10px;border-radius:12px;box-shadow:var(--shadow);pointer-events:none;width:max-content;max-width:300px}
 #tip b{font:700 16px Georgia,serif;display:block}#tip span{display:block;font-size:13px;color:var(--mute)}
-aside{position:fixed;top:0;right:0;bottom:0;width:min(440px,100vw);background:var(--card);color:var(--ink);box-shadow:var(--shadow);transform:translateX(105%);transition:transform .25s;z-index:30;overflow:auto;padding:24px 24px calc(24px + env(safe-area-inset-bottom,0px));padding-top:calc(24px + env(safe-area-inset-top,0px))}
+aside{position:fixed;top:0;right:0;bottom:0;width:min(440px,100vw);background:var(--card);color:var(--ink);box-shadow:var(--shadow);transform:translateX(105%);transition:transform .25s;z-index:80;overflow:auto;padding:24px 24px calc(24px + env(safe-area-inset-bottom,0px));padding-top:calc(24px + env(safe-area-inset-top,0px))}
 aside.open{transform:none}
 @media (prefers-reduced-motion:reduce){aside{transition:none}.pin{transition:none}}
 .x{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:14px;border:0;background:var(--bg);color:var(--ink);width:36px;height:36px;border-radius:50%;font-size:20px;cursor:pointer}
@@ -71,7 +71,7 @@ aside.open .w:nth-child(1){animation-delay:.25s}aside.open .w:nth-child(2){anima
 @media (prefers-reduced-motion:reduce){.route path,.dm{animation:none!important;stroke-dashoffset:0}}
 .sb{position:absolute;right:12px;bottom:12px;z-index:6;font-size:12px;font-weight:600;color:#3d3020;background:rgba(251,244,230,.88);padding:4px 9px;border-radius:6px;display:flex;align-items:center;gap:7px;pointer-events:none}
 .sb i{display:block;height:6px;border:2px solid #3d3020;border-top:0}
-.top{position:sticky;top:0;z-index:60;background:rgba(245,237,224,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);max-width:none;margin:0;padding:0}
+.top{position:relative;z-index:60;background:rgba(245,237,224,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);max-width:none;margin:0;padding:0}
 .top .site-bar{display:flex;align-items:center;gap:20px;min-height:70px;max-width:1200px;margin:0 auto;padding:8px max(4vw,16px)}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
 .logo b{font:700 1.4rem/1 'Literata',serif;color:var(--ink)}.logo b i{color:var(--c11);font-style:normal}
@@ -117,7 +117,7 @@ aside.open .w:nth-child(1){animation-delay:.25s}aside.open .w:nth-child(2){anima
 <section class="page-head">
 <a class="home-link" href="index.html" aria-label="Към началната страница">← Към началната страница</a>
 <h1>Литературна карта на България</h1>
-<p>Родните места на авторите от учебните програми по литература за 11. и 12. клас. Посочи пин за кратка информация, натисни го за пълния профил и изучаваните творби. В профила можеш да смениш снимката на автора; промените се виждат и във времевата линия.</p>
+<p>Родните места на авторите от учебните програми по литература за 11. и 12. клас. Посочи пин за кратка информация, натисни го за пълния профил и изучаваните творби.</p>
 <div class="bar" role="group" aria-label="Филтър по клас">
 <button class="chip" data-f="all" aria-pressed="true">Всички</button>
 <button class="chip" data-f="11" aria-pressed="false"><i class="sw" style="background:var(--c11)"></i>11 клас</button>
@@ -157,10 +157,9 @@ const D=[
 const PORTRAITS={"Димитър Талев":"assets/authors/talev.jpg","Алеко Константинов":"assets/authors/aleko.jpg","Станислав Стратиев":"assets/authors/stratiev.jpg","Иван Вазов":"assets/authors/vazov.jpg","Никола Вапцаров":"assets/authors/vaptsarov.jpg","Йордан Радичков":"assets/authors/radichkov.jpg","Христо Ботев":"assets/authors/botev.jpg","Елин Пелин":"assets/authors/elin-pelin.jpg","Христо Смирненски":"assets/authors/smirnenski.jpg","Емилиян Станев":"assets/authors/stanev.jpg","Пейо Яворов":"assets/authors/yavorov.jpg","Пенчо Славейков":"assets/authors/slaveykov.jpg","Димчо Дебелянов":"assets/authors/debelyanov.jpg","Христо Фотев":"assets/authors/fotev.jpg","Петя Дубарова":"assets/authors/dubarova.jpg","Атанас Далчев":"assets/authors/dalchev.jpg","Йордан Йовков":"assets/authors/yovkov.jpg","Елисавета Багряна":"assets/authors/bagryana.jpg","Борис Христов":"assets/authors/boris-hristov.jpg","Виктор Пасков":"assets/authors/paskov.jpg"};
 const $=s=>document.querySelector(s),map=$("#map"),stage=$("#stage"),tip=$("#tip"),panel=$("#panel");
 const col=g=>g.length>1?"var(--cb)":g[0]===11?"var(--c11)":"var(--c12)";
-const photoKey=n=>"bel-author-photo:"+n,photoFile=document.createElement("input");photoFile.type="file";photoFile.accept="image/*";photoFile.hidden=true;document.body.appendChild(photoFile);let photoAuthor=null;
+const photoKey=n=>"bel-author-photo:"+n;
 function showPhoto(el,name,src){const i=new Image();i.alt=name;i.onload=()=>{el.textContent="";el.appendChild(i)};i.src=src}
 function av(a,s,portrait=false){const d=document.createElement("div");d.className=portrait?"av portrait":"av";d.dataset.author=a[1];d.style.cssText=(portrait?"":"width:"+s+"px;height:"+s+"px;")+"font-size:"+s*.32+"px";d.textContent=a[1].split(" ").map(w=>w[0]).join("");const src=localStorage.getItem(photoKey(a[1]))||PORTRAITS[a[1]];if(src)showPhoto(d,a[1],src);return d}
-photoFile.onchange=()=>{const f=photoFile.files[0];if(!f||!photoAuthor)return;const url=URL.createObjectURL(f),img=new Image();img.onload=()=>{const c=document.createElement("canvas"),scale=Math.min(1,240/Math.max(img.width,img.height));c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);c.getContext("2d").drawImage(img,0,0,c.width,c.height);const src=c.toDataURL("image/jpeg",.85);localStorage.setItem(photoKey(photoAuthor[1]),src);document.querySelectorAll(".av[data-author]").forEach(el=>{if(el.dataset.author===photoAuthor[1])showPhoto(el,photoAuthor[1],src)});URL.revokeObjectURL(url);photoFile.value=""};img.onerror=()=>{URL.revokeObjectURL(url);photoFile.value="";alert("Снимката не можа да бъде заредена.")};img.src=url};
 const yrs=a=>a[2]+" – "+(a[3]||"")+(a[3]?"":"жив");
 const PINS=[],BX=222,BY=513,BW=202,BH=124;
 D.forEach((a,i)=>{const b=document.createElement("button");b.className="pin"+(a[6].length>1?" gb":a[6][0]===12?" g12":"");b.dataset.id=a[0];b.dataset.g=a[6].join();b.style.left=a[7]+"%";b.style.top=a[8]+"%";b.setAttribute("aria-label",a[1]+", "+yrs(a)+", "+a[4]);
@@ -204,16 +203,16 @@ const DEATH={"vaptsarov": [27.21, 39.05], "yavorov": [27.21, 39.05], "dalchev": 
 const dm=document.createElement("div");dm.className="dm";dm.style.display="none";stage.appendChild(dm);
 function clearRoute(){rt.innerHTML="";dm.style.display="none";DMX=null}
 function driveTo(from,to,duration){clearRoute();const a=PINS.find(q=>q.b.dataset.id===from[0]),b=PINS.find(q=>q.b.dataset.id===to[0]);if(!a||!b)return;
-const ox=a.x,oy=a.y,ex=b.x,ey=b.y,qx=(ox+ex)/2-(ey-oy)*.25,qy=(oy+ey)/2+(ex-ox)*.25,d="M"+ox+" "+oy+" Q"+qx+" "+qy+" "+ex+" "+ey,p=document.createElementNS(NS,"path");
+const ox=a.x,oy=a.y,ex=b.x,ey=b.y,dx=ex-ox,dy=ey-oy,len=Math.hypot(dx,dy)||1,nx=-dy/len,ny=dx/len,c1x=ox+dx*.35+nx*len*.12,c1y=oy+dy*.35+ny*len*.12,c2x=ox+dx*.65-nx*len*.12,c2y=oy+dy*.65-ny*len*.12,d="M"+ox+" "+oy+" C"+c1x+" "+c1y+" "+c2x+" "+c2y+" "+ex+" "+ey,p=document.createElementNS(NS,"path");
 p.setAttribute("d",d);p.setAttribute("pathLength","1");p.style.stroke=col(to[6]);rt.appendChild(p);
-const car=document.createElementNS(NS,"g"),body=document.createElementNS(NS,"g");car.setAttribute("class","tour-car");body.setAttribute("transform","scale(.8)");
-body.innerHTML='<rect x="-5" y="-2.5" width="10" height="5" rx="1.5" fill="#b4532a" stroke="#fff" stroke-width=".8"/><path d="M-2-2.5L0-5H3L5-2.5" fill="#f5ede0" stroke="#fff" stroke-width=".8"/><circle cx="-3" cy="2.7" r="1.6" fill="#3b2418" stroke="#fff" stroke-width=".7"/><circle cx="3" cy="2.7" r="1.6" fill="#3b2418" stroke="#fff" stroke-width=".7"/>';
-const motion=document.createElementNS(NS,"animateMotion");motion.setAttribute("dur",(duration/1000)+"s");motion.setAttribute("repeatCount","1");motion.setAttribute("fill","freeze");motion.setAttribute("rotate","auto");motion.setAttribute("path",d);car.appendChild(motion);car.appendChild(body);rt.appendChild(car)}
+const car=document.createElementNS(NS,"g"),body=document.createElementNS(NS,"g");car.setAttribute("class","tour-car");body.setAttribute("transform","scale(.45)");
+body.innerHTML='<rect x="-6" y="-3.5" width="12" height="7" rx="2" fill="#b4532a" stroke="#fff" stroke-width=".9"/><path d="M-3-3.5L-1-6H3L5-3.5" fill="#f5ede0" stroke="#fff" stroke-width=".9"/><circle cx="-4" cy="3.7" r="1.7" fill="#3b2418" stroke="#fff" stroke-width=".7"/><circle cx="4" cy="3.7" r="1.7" fill="#3b2418" stroke="#fff" stroke-width=".7"/>';
+const motion=document.createElementNS(NS,"animateMotion");motion.setAttribute("dur",(duration/1000)+"s");motion.setAttribute("repeatCount","1");motion.setAttribute("fill","freeze");motion.setAttribute("rotate","auto");motion.setAttribute("calcMode","spline");motion.setAttribute("keyTimes","0;0.15;0.85;1");motion.setAttribute("keySplines","0.4 0 0.2 1;0.42 0 0.58 1;0.4 0 0.2 1");motion.setAttribute("path",d);car.appendChild(motion);car.appendChild(body);rt.appendChild(car)}
 function showRoute(a){clearRoute();const e=DEATH[a[0]];if(!e)return;const bx=a[7],by=a[8],dx=e[0]-bx,dy=e[1]-by,mx=bx+dx/2,my=by+dy/2,p=document.createElementNS(NS,"path");
 const ox=BX+bx/100*BW,oy=BY+by/100*BH,ex=BX+e[0]/100*BW,ey=BY+e[1]/100*BH,qx=(ox+ex)/2-(ey-oy)*.25,qy=(oy+ey)/2+(ex-ox)*.25;p.setAttribute("d","M"+ox+" "+oy+" Q"+qx+" "+qy+" "+ex+" "+ey);DMX=ex;DMY=ey;p.setAttribute("pathLength","1");p.style.stroke=col(a[6]);rt.appendChild(p);
 dm.style.animation="none";dm.offsetWidth;dm.style.animation="";dm.style.display="block";
 const w=Math.abs(dx)/100*W(),h=Math.abs(dy)/100*H(),s=Math.min(3.2,.6*W()/Math.max(w,1),.6*H()/Math.max(h,1));fly(s,W()*.42-mx/100*W()*s,H()/2-my/100*H()*s,1500)}
-function open(id){const a=D.find(x=>x[0]===id);if(!a){panel.classList.remove("open");return}tip.style.display="none";panel.innerHTML="";const x=document.createElement("button");x.className="x";x.textContent="×";x.setAttribute("aria-label","Затвори");x.onclick=()=>{history.pushState("",document.title,location.pathname);close()};panel.appendChild(x);const avatar=av(a,96,true),choosePhoto=()=>{photoAuthor=a;photoFile.click()};avatar.tabIndex=0;avatar.setAttribute("role","button");avatar.setAttribute("aria-label","Добави или смени снимката на "+a[1]);avatar.onclick=choosePhoto;avatar.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();choosePhoto()}};panel.appendChild(avatar);
+function open(id){const a=D.find(x=>x[0]===id);if(!a){panel.classList.remove("open");return}tip.style.display="none";panel.innerHTML="";const x=document.createElement("button");x.className="x";x.textContent="×";x.setAttribute("aria-label","Затвори");x.onclick=()=>{history.pushState("",document.title,location.pathname);close()};panel.appendChild(x);const avatar=av(a,96,true);panel.appendChild(avatar);
 const h=document.createElement("div");h.innerHTML="<h2></h2><p class='yr'></p><p class='bd'></p><dl><dt>Роден</dt><dd></dd><dt>Починал</dt><dd></dd></dl><p class='bio'></p><h3>Изучавани творби</h3><div class='ws'></div><p class='note'>Творбите и темите са по учебните програми на МОН за 11. и 12. клас (общообразователна подготовка).</p>";
 h.querySelector("h2").textContent=a[1];h.querySelector(".yr").textContent=yrs(a);h.querySelector(".bio").textContent=a[9];const dd=h.querySelectorAll("dd");dd[0].textContent=a[4];dd[1].textContent=a[5]||"жив е";
 a[6].forEach(g=>{const s=document.createElement("span");s.className="badge";s.style.background=g===11?"var(--c11)":"var(--c12)";s.style.color="#fff";s.textContent=g+" клас";h.querySelector(".bd").appendChild(s)});
