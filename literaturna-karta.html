@@ -195,19 +195,12 @@ map.addEventListener("wheel",e=>{e.preventDefault();const r=map.getBoundingClien
 document.querySelectorAll(".ctl button").forEach(b=>b.onclick=()=>{const z=+b.dataset.z;if(!z)return fly(1,0,0,700);const n=Math.min(6,Math.max(1,S*(z>0?1.6:1/1.6))),k=n/S,cx=W()/2,cy=H()/2;fly(n,cx-(cx-X)*k,cy-(cy-Y)*k,350)});
 const hint=$("#hint"),sleep=ms=>new Promise(r=>setTimeout(r,ms));setTimeout(()=>hint.classList.add("off"),6000);
 $("#tour").onclick=async()=>{const b=$("#tour");if(tour){tour=0;clearRoute();return}tour=1;b.textContent="■ Спри обиколката";close();history.pushState("",document.title,location.pathname);
-let prev=null;
-for(const a of [...D].sort((x,y)=>x[2]-y[2])){if(!tour)break;if(prev)driveTo(prev,a,1500);flyTo(a,3,1500);await sleep(1600);if(!tour)break;const pn=document.querySelector('.pin[data-id="'+a[0]+'"]');pn.focus({preventScroll:true});await sleep(1500);pn.blur();prev=a}
+for(const a of [...D].sort((x,y)=>x[2]-y[2])){if(!tour)break;flyTo(a,3,1500);await sleep(1600);if(!tour)break;const pn=document.querySelector('.pin[data-id="'+a[0]+'"]');pn.focus({preventScroll:true});await sleep(1500);pn.blur()}
 if(tour)fly(1,0,0,1400);tour=0;clearRoute();b.textContent="▶ Обиколка по години"};
 addEventListener("resize",apply);
 const DEATH={"vaptsarov": [27.21, 39.05], "yavorov": [27.21, 39.05], "dalchev": [27.21, 39.05], "yovkov": [42.5, 52.16], "elinpelin": [27.21, 39.05], "talev": [27.21, 39.05], "stanev": [27.21, 39.05], "radichkov": [27.21, 39.05], "vazov": [27.21, 39.05], "botev": [28.71, 27.36], "aleko": [37.69, 55.02], "fotev": [27.21, 39.05]},NS="http://www.w3.org/2000/svg",rt=document.createElementNS(NS,"svg");rt.setAttribute("class","route");rt.setAttribute("viewBox",BX+" "+BY+" "+BW+" "+BH);stage.appendChild(rt);
 const dm=document.createElement("div");dm.className="dm";dm.style.display="none";stage.appendChild(dm);
 function clearRoute(){rt.innerHTML="";dm.style.display="none";DMX=null}
-function driveTo(from,to,duration){clearRoute();const a=PINS.find(q=>q.b.dataset.id===from[0]),b=PINS.find(q=>q.b.dataset.id===to[0]);if(!a||!b)return;
-const ox=a.x,oy=a.y,ex=b.x,ey=b.y,dx=ex-ox,dy=ey-oy,len=Math.hypot(dx,dy)||1,nx=-dy/len,ny=dx/len,c1x=ox+dx*.35+nx*len*.12,c1y=oy+dy*.35+ny*len*.12,c2x=ox+dx*.65-nx*len*.12,c2y=oy+dy*.65-ny*len*.12,d="M"+ox+" "+oy+" C"+c1x+" "+c1y+" "+c2x+" "+c2y+" "+ex+" "+ey,p=document.createElementNS(NS,"path");
-p.setAttribute("d",d);p.setAttribute("pathLength","1");p.style.stroke=col(to[6]);rt.appendChild(p);
-const car=document.createElementNS(NS,"g"),body=document.createElementNS(NS,"g");car.setAttribute("class","tour-car");body.setAttribute("transform","scale(.45)");
-body.innerHTML='<rect x="-6" y="-3.5" width="12" height="7" rx="2" fill="#b4532a" stroke="#fff" stroke-width=".9"/><path d="M-3-3.5L-1-6H3L5-3.5" fill="#f5ede0" stroke="#fff" stroke-width=".9"/><circle cx="-4" cy="3.7" r="1.7" fill="#3b2418" stroke="#fff" stroke-width=".7"/><circle cx="4" cy="3.7" r="1.7" fill="#3b2418" stroke="#fff" stroke-width=".7"/>';
-const motion=document.createElementNS(NS,"animateMotion");motion.setAttribute("dur",(duration/1000)+"s");motion.setAttribute("repeatCount","1");motion.setAttribute("fill","freeze");motion.setAttribute("rotate","auto");motion.setAttribute("calcMode","spline");motion.setAttribute("keyTimes","0;0.15;0.85;1");motion.setAttribute("keySplines","0.4 0 0.2 1;0.42 0 0.58 1;0.4 0 0.2 1");motion.setAttribute("path",d);car.appendChild(motion);car.appendChild(body);rt.appendChild(car)}
 function showRoute(a){clearRoute();const e=DEATH[a[0]];if(!e)return;const bx=a[7],by=a[8],dx=e[0]-bx,dy=e[1]-by,mx=bx+dx/2,my=by+dy/2,p=document.createElementNS(NS,"path");
 const ox=BX+bx/100*BW,oy=BY+by/100*BH,ex=BX+e[0]/100*BW,ey=BY+e[1]/100*BH,qx=(ox+ex)/2-(ey-oy)*.25,qy=(oy+ey)/2+(ex-ox)*.25;p.setAttribute("d","M"+ox+" "+oy+" Q"+qx+" "+qy+" "+ex+" "+ey);DMX=ex;DMY=ey;p.setAttribute("pathLength","1");p.style.stroke=col(a[6]);rt.appendChild(p);
 dm.style.animation="none";dm.offsetWidth;dm.style.animation="";dm.style.display="block";
