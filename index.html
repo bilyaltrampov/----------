@@ -6,6 +6,8 @@
 <title>БЕЛ Матура – начало</title>
 <meta name="claude:search" content="Начална страница на образователна платформа за подготовка за матурата по български език и литература. Брояч до изпита, три изпитни листа, които се разгръщат и получават печат „Отличен 6“, интерактивни поправки с червен химикал, литературна карта на България, хронология на авторите, рафт с PDF сборници, архив с матури и въпрос на деня. Стил на ученическа тетрадка в бежово, кафяво и златно и червен химикал.">
 <link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,500;0,7..72,700;1,7..72,500;1,7..72,700&family=Onest:wght@400;500;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="effects.css">
+<script src="effects.js"></script>
 <style>
 /* VOICE: уверен, топъл, учителски – с усмивка
    IDEA: ученическа тетрадка – кафяво мастило, червен химикал на учителя, печат „Отличен 6“
@@ -109,17 +111,6 @@ a{color:inherit}button{font:inherit;color:inherit}
 .tile{background:var(--ink);color:#fff;border-radius:12px;padding:10px 6px 8px;text-align:center;position:relative;overflow:hidden;perspective:700px;transform-style:preserve-3d}
 .tile:after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(255,255,255,.12);z-index:10}
 .tile b{display:block;height:1em;font:700 clamp(1.7rem,3.6vw,2.6rem)/1 'Literata',serif;font-variant-numeric:tabular-nums;position:relative}
-.flip-half{position:absolute;inset:0;display:grid;place-items:center;backface-visibility:hidden;transform-style:preserve-3d}
-.flip-half.top{clip-path:inset(0 0 50% 0)}
-.flip-half.bottom{clip-path:inset(50% 0 0)}
-.flip-half.top.current{z-index:4;transform-origin:center bottom}
-.flip-half.top.next{z-index:3}
-.flip-half.bottom.current{z-index:2}
-.flip-half.bottom.next{z-index:5;transform-origin:center top;transform:rotateX(90deg)}
-.tile.flipping .top.current{animation:flip-top .32s ease-in both}
-.tile.flipping .bottom.next{animation:flip-bottom .32s .32s ease-out both}
-@keyframes flip-top{0%{transform:rotateX(0)}100%{transform:rotateX(-90deg)}}
-@keyframes flip-bottom{0%{transform:rotateX(90deg)}100%{transform:rotateX(0)}}
 .tile small{font-size:.8rem;opacity:.8}
 .tile.d{background:var(--red)}
 .cd p{margin:0;font-size:.82rem;color:var(--mute)}
@@ -152,7 +143,7 @@ a{color:inherit}button{font:inherit;color:inherit}
    <p class="sub">Езиковите норми, произведенията от 11. и 12. клас и истински матури от минали години. Подредени са така, че да преговаряш с удоволствие.</p>
    <div class="cd" aria-live="polite">
     <span>До матурата остават</span>
-    <div class="tiles"><div class="tile d"><b id="cd-d">–</b><small>дни</small></div><div class="tile"><b id="cd-h">–</b><small>часа</small></div><div class="tile"><b id="cd-m">–</b><small>минути</small></div><div class="tile"><b id="cd-s">–</b><small>секунди</small></div></div>
+    <div class="tiles"><div class="tile d"><b id="cd-d" data-countdown="d">–</b><small>дни</small></div><div class="tile"><b id="cd-h" data-countdown="h">–</b><small>часа</small></div><div class="tile"><b id="cd-m" data-countdown="m">–</b><small>минути</small></div><div class="tile"><b id="cd-s" data-countdown="s">–</b><small>секунди</small></div></div>
     <p>20 май 2027 г., 8:30 ч. Очаквана дата, ще се потвърди със заповед на МОН.</p>
    </div>
    <div class="cta"><a class="btn p" href="#vapros">Започни тест →</a><a class="btn s" href="#ezik">Разгледай нормите</a></div>
@@ -370,8 +361,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){close();top.classLi
 
 /* брояч */
 const T=new Date('2027-05-20T08:30:00+03:00').getTime(),pad=n=>String(n).padStart(2,'0');
-const setFlip=(id,value)=>{const el=$(id),tile=el.closest('.tile'),old=el.dataset.value??el.textContent;if(String(old)===String(value)&&el.children.length)return;el.dataset.value=value;if(!el.children.length){el.innerHTML='<span class="flip-half top current">'+value+'</span><span class="flip-half bottom current">'+value+'</span><span class="flip-half top next">'+value+'</span><span class="flip-half bottom next">'+value+'</span>';return}if(matchMedia('(prefers-reduced-motion:reduce)').matches){el.querySelectorAll('.flip-half').forEach(x=>x.textContent=value);return}el.querySelectorAll('.top.next,.bottom.next').forEach(x=>x.textContent=value);tile.classList.remove('flipping');void tile.offsetWidth;tile.classList.add('flipping');setTimeout(()=>el.querySelectorAll('.top.current,.bottom.current').forEach(x=>x.textContent=value),650);setTimeout(()=>tile.classList.remove('flipping'),650)};
-const tick=()=>{let d=Math.max(0,T-Date.now());const D=Math.floor(d/864e5),H=Math.floor(d/36e5)%24,M=Math.floor(d/6e4)%60,S=Math.floor(d/1e3)%60;setFlip('#cd-d',D);setFlip('#cd-h',pad(H));setFlip('#cd-m',pad(M));setFlip('#cd-s',pad(S))};
+const countdown=new window.CountdownFlip($('.tiles'));
+const tick=()=>{let d=Math.max(0,T-Date.now());const D=Math.floor(d/864e5),H=Math.floor(d/36e5)%24,M=Math.floor(d/6e4)%60,S=Math.floor(d/1e3)%60;countdown.update({d:D,h:pad(H),m:pad(M),s:pad(S)})};
 tick();setInterval(tick,1000);
 
 /* букет – докосване на телефон */
