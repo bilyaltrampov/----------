@@ -6,8 +6,6 @@
 <title>БЕЛ Матура – начало</title>
 <meta name="claude:search" content="Начална страница на образователна платформа за подготовка за матурата по български език и литература. Брояч до изпита, три изпитни листа, които се разгръщат и получават печат „Отличен 6“, интерактивни поправки с червен химикал, литературна карта на България, хронология на авторите, рафт с PDF сборници, архив с матури и въпрос на деня. Стил на ученическа тетрадка в бежово, кафяво и златно и червен химикал.">
 <link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,500;0,7..72,700;1,7..72,500;1,7..72,700&family=Onest:wght@400;500;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="effects.css">
-<script src="effects.js"></script>
 <style>
 /* VOICE: уверен, топъл, учителски – с усмивка
    IDEA: ученическа тетрадка – кафяво мастило, червен химикал на учителя, печат „Отличен 6“
@@ -143,7 +141,7 @@ a{color:inherit}button{font:inherit;color:inherit}
    <p class="sub">Езиковите норми, произведенията от 11. и 12. клас и истински матури от минали години. Подредени са така, че да преговаряш с удоволствие.</p>
    <div class="cd" aria-live="polite">
     <span>До матурата остават</span>
-    <div class="tiles"><div class="tile d"><b id="cd-d" data-countdown="d">–</b><small>дни</small></div><div class="tile"><b id="cd-h" data-countdown="h">–</b><small>часа</small></div><div class="tile"><b id="cd-m" data-countdown="m">–</b><small>минути</small></div><div class="tile"><b id="cd-s" data-countdown="s">–</b><small>секунди</small></div></div>
+    <div class="tiles"><div class="tile d"><b id="cd-d">–</b><small>дни</small></div><div class="tile"><b id="cd-h">–</b><small>часа</small></div><div class="tile"><b id="cd-m">–</b><small>минути</small></div><div class="tile"><b id="cd-s">–</b><small>секунди</small></div></div>
     <p>20 май 2027 г., 8:30 ч. Очаквана дата, ще се потвърди със заповед на МОН.</p>
    </div>
    <div class="cta"><a class="btn p" href="#vapros">Започни тест →</a><a class="btn s" href="#ezik">Разгледай нормите</a></div>
@@ -361,8 +359,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){close();top.classLi
 
 /* брояч */
 const T=new Date('2027-05-20T08:30:00+03:00').getTime(),pad=n=>String(n).padStart(2,'0');
-const countdown=new window.CountdownFlip($('.tiles'));
-const tick=()=>{let d=Math.max(0,T-Date.now());const D=Math.floor(d/864e5),H=Math.floor(d/36e5)%24,M=Math.floor(d/6e4)%60,S=Math.floor(d/1e3)%60;countdown.update({d:D,h:pad(H),m:pad(M),s:pad(S)})};
+const tick=()=>{let d=Math.max(0,T-Date.now());const D=Math.floor(d/864e5),H=Math.floor(d/36e5)%24,M=Math.floor(d/6e4)%60,S=Math.floor(d/1e3)%60;$('#cd-d').textContent=D;$('#cd-h').textContent=pad(H);$('#cd-m').textContent=pad(M);$('#cd-s').textContent=pad(S)};
 tick();setInterval(tick,1000);
 
 /* букет – докосване на телефон */

@@ -99,8 +99,6 @@ aside.open .w:nth-child(1){animation-delay:.25s}aside.open .w:nth-child(2){anima
 @media(prefers-reduced-motion:reduce){.top *{transition:none!important}}
 .embedded .top,.embedded .page-head{display:none}.embedded main{padding-top:0}
 </style>
-<link rel="stylesheet" href="effects.css">
-<script src="effects.js"></script>
 <script>if(window.self!==window.top)document.documentElement.classList.add('embedded')</script>
 </head>
 <body>
@@ -197,14 +195,12 @@ map.addEventListener("wheel",e=>{e.preventDefault();const r=map.getBoundingClien
 document.querySelectorAll(".ctl button").forEach(b=>b.onclick=()=>{const z=+b.dataset.z;if(!z)return fly(1,0,0,700);const n=Math.min(6,Math.max(1,S*(z>0?1.6:1/1.6))),k=n/S,cx=W()/2,cy=H()/2;fly(n,cx-(cx-X)*k,cy-(cy-Y)*k,350)});
 const hint=$("#hint"),sleep=ms=>new Promise(r=>setTimeout(r,ms));setTimeout(()=>hint.classList.add("off"),6000);
 $("#tour").onclick=async()=>{const b=$("#tour");if(tour){tour=0;clearRoute();return}tour=1;b.textContent="■ Спри обиколката";close();history.pushState("",document.title,location.pathname);
-let prev=null;
-for(const a of [...D].sort((x,y)=>x[2]-y[2])){if(!tour)break;if(prev)mapCarTour.drive(prev,a,1500);flyTo(a,3,1500);await sleep(1600);if(!tour)break;const pn=document.querySelector('.pin[data-id="'+a[0]+'"]');pn.focus({preventScroll:true});await sleep(1500);pn.blur();prev=a}
+for(const a of [...D].sort((x,y)=>x[2]-y[2])){if(!tour)break;flyTo(a,3,1500);await sleep(1600);if(!tour)break;const pn=document.querySelector('.pin[data-id="'+a[0]+'"]');pn.focus({preventScroll:true});await sleep(1500);pn.blur()}
 if(tour)fly(1,0,0,1400);tour=0;clearRoute();b.textContent="▶ Обиколка по години"};
 addEventListener("resize",apply);
 const DEATH={"vaptsarov": [27.21, 39.05], "yavorov": [27.21, 39.05], "dalchev": [27.21, 39.05], "yovkov": [42.5, 52.16], "elinpelin": [27.21, 39.05], "talev": [27.21, 39.05], "stanev": [27.21, 39.05], "radichkov": [27.21, 39.05], "vazov": [27.21, 39.05], "botev": [28.71, 27.36], "aleko": [37.69, 55.02], "fotev": [27.21, 39.05]},NS="http://www.w3.org/2000/svg",rt=document.createElementNS(NS,"svg");rt.setAttribute("class","route");rt.setAttribute("viewBox",BX+" "+BY+" "+BW+" "+BH);stage.appendChild(rt);
 const dm=document.createElement("div");dm.className="dm";dm.style.display="none";stage.appendChild(dm);
 function clearRoute(){rt.innerHTML="";dm.style.display="none";DMX=null}
-const mapCarTour=new window.MapCarTour({svg:rt,pins:PINS,color:col,clearRoute,namespace:NS});
 function showRoute(a){clearRoute();const e=DEATH[a[0]];if(!e)return;const bx=a[7],by=a[8],dx=e[0]-bx,dy=e[1]-by,mx=bx+dx/2,my=by+dy/2,p=document.createElementNS(NS,"path");
 const ox=BX+bx/100*BW,oy=BY+by/100*BH,ex=BX+e[0]/100*BW,ey=BY+e[1]/100*BH,qx=(ox+ex)/2-(ey-oy)*.25,qy=(oy+ey)/2+(ex-ox)*.25;p.setAttribute("d","M"+ox+" "+oy+" Q"+qx+" "+qy+" "+ex+" "+ey);DMX=ex;DMY=ey;p.setAttribute("pathLength","1");p.style.stroke=col(a[6]);rt.appendChild(p);
 dm.style.animation="none";dm.offsetWidth;dm.style.animation="";dm.style.display="block";
