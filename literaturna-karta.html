@@ -25,10 +25,10 @@ main{max-width:1180px;margin:0 auto;padding:8px 20px 40px}
 .pin:hover,.pin:focus-visible{transform:scale(1.35);z-index:5;outline:2px solid var(--ink);outline-offset:2px}
 .pin.dim{opacity:.12;pointer-events:none}
 .av{border-radius:50%;background:#d9dfe8;color:#44506b;display:grid;place-items:center;font:700 22px Georgia,serif;overflow:hidden;flex:none}
-.av.portrait{width:144px;height:180px;border-radius:12px}
+.av.portrait{width:144px;height:180px;border-radius:12px;padding:8px;background:#f5ede0}
 .av[role="button"]{cursor:pointer}.av[role="button"]:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .av img{width:100%;height:100%;object-fit:cover}
-.av.portrait img{object-fit:contain}
+.av.portrait img{object-fit:contain;object-position:center}
 #tip{position:absolute;z-index:20;display:none;gap:12px;align-items:center;background:var(--card);color:var(--ink);padding:10px 16px 10px 10px;border-radius:12px;box-shadow:var(--shadow);pointer-events:none;width:max-content;max-width:300px}
 #tip b{font:700 16px Georgia,serif;display:block}#tip span{display:block;font-size:13px;color:var(--mute)}
 aside{position:fixed;top:0;right:0;bottom:0;width:min(440px,100vw);background:var(--card);color:var(--ink);box-shadow:var(--shadow);transform:translateX(105%);transition:transform .25s;z-index:30;overflow:auto;padding:24px 24px calc(24px + env(safe-area-inset-bottom,0px));padding-top:calc(24px + env(safe-area-inset-top,0px))}
@@ -195,13 +195,20 @@ const up=e=>{ptr.delete(e.pointerId);setTimeout(()=>moved=false,0)};map.addEvent
 map.addEventListener("wheel",e=>{e.preventDefault();const r=map.getBoundingClientRect();hint.classList.add("off");zoomAt(Math.exp(-e.deltaY*.0018),e.clientX-r.left,e.clientY-r.top)},{passive:false});
 document.querySelectorAll(".ctl button").forEach(b=>b.onclick=()=>{const z=+b.dataset.z;if(!z)return fly(1,0,0,700);const n=Math.min(6,Math.max(1,S*(z>0?1.6:1/1.6))),k=n/S,cx=W()/2,cy=H()/2;fly(n,cx-(cx-X)*k,cy-(cy-Y)*k,350)});
 const hint=$("#hint"),sleep=ms=>new Promise(r=>setTimeout(r,ms));setTimeout(()=>hint.classList.add("off"),6000);
-$("#tour").onclick=async()=>{const b=$("#tour");if(tour){tour=0;return}tour=1;b.textContent="■ Спри обиколката";close();history.pushState("",document.title,location.pathname);
-for(const a of [...D].sort((x,y)=>x[2]-y[2])){if(!tour)break;flyTo(a,3,1500);await sleep(1600);if(!tour)break;const pn=document.querySelector('.pin[data-id="'+a[0]+'"]');pn.focus({preventScroll:true});await sleep(1500);pn.blur()}
-if(tour)fly(1,0,0,1400);tour=0;b.textContent="▶ Обиколка по години"};
+$("#tour").onclick=async()=>{const b=$("#tour");if(tour){tour=0;clearRoute();return}tour=1;b.textContent="■ Спри обиколката";close();history.pushState("",document.title,location.pathname);
+let prev=null;
+for(const a of [...D].sort((x,y)=>x[2]-y[2])){if(!tour)break;if(prev)driveTo(prev,a,1500);flyTo(a,3,1500);await sleep(1600);if(!tour)break;const pn=document.querySelector('.pin[data-id="'+a[0]+'"]');pn.focus({preventScroll:true});await sleep(1500);pn.blur();prev=a}
+if(tour)fly(1,0,0,1400);tour=0;clearRoute();b.textContent="▶ Обиколка по години"};
 addEventListener("resize",apply);
 const DEATH={"vaptsarov": [27.21, 39.05], "yavorov": [27.21, 39.05], "dalchev": [27.21, 39.05], "yovkov": [42.5, 52.16], "elinpelin": [27.21, 39.05], "talev": [27.21, 39.05], "stanev": [27.21, 39.05], "radichkov": [27.21, 39.05], "vazov": [27.21, 39.05], "botev": [28.71, 27.36], "aleko": [37.69, 55.02], "fotev": [27.21, 39.05]},NS="http://www.w3.org/2000/svg",rt=document.createElementNS(NS,"svg");rt.setAttribute("class","route");rt.setAttribute("viewBox",BX+" "+BY+" "+BW+" "+BH);stage.appendChild(rt);
 const dm=document.createElement("div");dm.className="dm";dm.style.display="none";stage.appendChild(dm);
 function clearRoute(){rt.innerHTML="";dm.style.display="none";DMX=null}
+function driveTo(from,to,duration){clearRoute();const a=PINS.find(q=>q.b.dataset.id===from[0]),b=PINS.find(q=>q.b.dataset.id===to[0]);if(!a||!b)return;
+const ox=a.x,oy=a.y,ex=b.x,ey=b.y,qx=(ox+ex)/2-(ey-oy)*.25,qy=(oy+ey)/2+(ex-ox)*.25,d="M"+ox+" "+oy+" Q"+qx+" "+qy+" "+ex+" "+ey,p=document.createElementNS(NS,"path");
+p.setAttribute("d",d);p.setAttribute("pathLength","1");p.style.stroke=col(to[6]);rt.appendChild(p);
+const car=document.createElementNS(NS,"g"),body=document.createElementNS(NS,"g");car.setAttribute("class","tour-car");body.setAttribute("transform","scale(.8)");
+body.innerHTML='<rect x="-5" y="-2.5" width="10" height="5" rx="1.5" fill="#b4532a" stroke="#fff" stroke-width=".8"/><path d="M-2-2.5L0-5H3L5-2.5" fill="#f5ede0" stroke="#fff" stroke-width=".8"/><circle cx="-3" cy="2.7" r="1.6" fill="#3b2418" stroke="#fff" stroke-width=".7"/><circle cx="3" cy="2.7" r="1.6" fill="#3b2418" stroke="#fff" stroke-width=".7"/>';
+const motion=document.createElementNS(NS,"animateMotion");motion.setAttribute("dur",(duration/1000)+"s");motion.setAttribute("repeatCount","1");motion.setAttribute("fill","freeze");motion.setAttribute("rotate","auto");motion.setAttribute("path",d);car.appendChild(motion);car.appendChild(body);rt.appendChild(car)}
 function showRoute(a){clearRoute();const e=DEATH[a[0]];if(!e)return;const bx=a[7],by=a[8],dx=e[0]-bx,dy=e[1]-by,mx=bx+dx/2,my=by+dy/2,p=document.createElementNS(NS,"path");
 const ox=BX+bx/100*BW,oy=BY+by/100*BH,ex=BX+e[0]/100*BW,ey=BY+e[1]/100*BH,qx=(ox+ex)/2-(ey-oy)*.25,qy=(oy+ey)/2+(ex-ox)*.25;p.setAttribute("d","M"+ox+" "+oy+" Q"+qx+" "+qy+" "+ex+" "+ey);DMX=ex;DMY=ey;p.setAttribute("pathLength","1");p.style.stroke=col(a[6]);rt.appendChild(p);
 dm.style.animation="none";dm.offsetWidth;dm.style.animation="";dm.style.display="block";
